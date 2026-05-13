@@ -114,3 +114,27 @@ form button:first-child {
 .create form button:hover {
     background-color: #ffffff33;
 }
+
+.errors {
+    width: fit-content;
+    padding: 10px;
+    background-color: var(--bg-color);
+    position: absolute;
+    top: clamp(80px, 10%, 30%);
+    left: 15px;
+    border: 2px solid;
+    translate: 0px -40vh;
+    opacity: 1;
+    transition:
+        translate .6s ease-in,
+        opacity 1s ease-out;
+}
+
+.errors.show {
+    translate: 0px 0vw;
+}
+
+.errors.dissapear {
+    opacity: 0;
+    translate: -36vw 0vw;
+}
