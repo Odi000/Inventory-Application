@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/Odi000/Inventory-Application#readme",
   "dependencies": {
+    "better-sqlite3": "^13.0.3",
     "ejs": "^5.0.1",
     "express": "^5.2.1",
     "express-validator": "^7.3.2",
