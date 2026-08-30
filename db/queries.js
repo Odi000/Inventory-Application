@@ -15,7 +15,6 @@ async function getAllCars() {
 }
 
 async function getCarById(id) {
-    console.log(__filename, id)
     const query = `
         SELECT model.id, model.name AS model, body.name AS body, brands.name AS brand, model.price, model.body_type_id, model.brand_id
         FROM model
@@ -30,14 +29,6 @@ async function getCarById(id) {
 }
 
 async function editCarById(carInfo) {
-    console.log([
-        carInfo.model,
-        carInfo.body,
-        carInfo.brand,
-        carInfo.price,
-        carInfo.id
-    ])
-
     const query = `
     UPDATE model
     SET name = $1,
