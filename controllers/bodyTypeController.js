@@ -1,4 +1,5 @@
-const db = require('../db/queries');
+// const db = require('../db/queries'); <-- Old database reference
+const db = require('../db/SQLiteQueries'); /* <-- New Database reference */
 const { body, validationResult, matchedData } = require('express-validator');
 const title = "SM Auto car types";
 const stylesheet = 'category-styles.css';
@@ -12,15 +13,15 @@ const validateBodyType = [
         .isLength({ min: 3, max: 10 }).withMessage(lengthErr)
 ];
 
-async function getBodyTypes(req, res) {
-    const bodyTypes = (await db.getBodyTypes()).rows;
+function getBodyTypes(req, res) {
+    const bodyTypes = db.getBodyTypes();
 
     res.render('types', { title, bodyTypes, stylesheet })
 }
 
 const postEditBodyType = [
     validateBodyType,
-    async function (req, res) {
+    function (req, res) {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
             console.log(errors.array());
@@ -28,21 +29,21 @@ const postEditBodyType = [
         }
         const bodyId = req.params.id;
         const { bodyName } = matchedData(req);
-        const response = await db.editBodyType(bodyId, bodyName);
+        const response = db.editBodyType(bodyId, bodyName);
 
         res.json({ success: true, errors: [] })
     }
 ]
 
-async function deleteBodyType(req, res) {
+function deleteBodyType(req, res) {
     const bodyId = req.params.id;
-    const response = await db.deleteBodyType(bodyId);
+    const response = db.deleteBodyType(bodyId);
     res.json({ response });
 }
 
-async function createBodyType(req, res) {
+function createBodyType(req, res) {
     const name = req.body.name;
-    const result = await db.createBodyType(name);
+    const result = db.createBodyType(name);
     res.redirect('/body-type');
 }
 
