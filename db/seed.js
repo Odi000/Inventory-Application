@@ -35,7 +35,7 @@ db.exec('CREATE TABLE IF NOT EXISTS body (id INTEGER PRIMARY KEY AUTOINCREMENT, 
 db.exec(`
     CREATE TABLE IF NOT EXISTS model (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    model TEXT NOT NULL,
+    name TEXT NOT NULL,
     brand_id INTEGER NOT NULL,
     body_type_id INTEGER NOT NULL,
     price REAL NOT NULL,
@@ -46,11 +46,10 @@ db.exec(`
 
 const insertBrands = db.prepare('INSERT OR IGNORE INTO brands (name) VALUES (?)');
 const insertBodies = db.prepare('INSERT OR IGNORE INTO body (name) VALUES (?)');
-const insertModels = db.prepare(`INSERT INTO model (model, brand_id, body_type_id, price) VALUES (@model, @brand_id, @body_type_id, @price)`);
+const insertModels = db.prepare(`INSERT INTO model (name, brand_id, body_type_id, price) VALUES (@model, @brand_id, @body_type_id, @price)`);
 
-// brands.forEach(brand => insertBrands.run(brand));
-// bodyTypes.forEach(bodyType => insertBodies.run(bodyType));
-// const result = models.map(model => insertModels.run(model));
-console.log(result)
+brands.forEach(brand => insertBrands.run(brand));
+bodyTypes.forEach(bodyType => insertBodies.run(bodyType));
+models.map(model => insertModels.run(model));
 
-db.close();
+// db.close();
